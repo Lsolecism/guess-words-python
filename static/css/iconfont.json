@@ -1,0 +1,128 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "36631768",
+      "name": "Key",
+      "font_class": "Key",
+      "unicode": "e699",
+      "unicode_decimal": 59033
+    },
+    {
+      "icon_id": "41359554",
+      "name": "清除",
+      "font_class": "qingchu",
+      "unicode": "e617",
+      "unicode_decimal": 58903
+    },
+    {
+      "icon_id": "41359555",
+      "name": "首页",
+      "font_class": "shouye",
+      "unicode": "e618",
+      "unicode_decimal": 58904
+    },
+    {
+      "icon_id": "41359556",
+      "name": "上传",
+      "font_class": "shangchuan",
+      "unicode": "e619",
+      "unicode_decimal": 58905
+    },
+    {
+      "icon_id": "41359557",
+      "name": "设置",
+      "font_class": "shezhi",
+      "unicode": "e61a",
+      "unicode_decimal": 58906
+    },
+    {
+      "icon_id": "41359558",
+      "name": "确认",
+      "font_class": "queren",
+      "unicode": "e61b",
+      "unicode_decimal": 58907
+    },
+    {
+      "icon_id": "41359561",
+      "name": "我的1",
+      "font_class": "wode1",
+      "unicode": "e61c",
+      "unicode_decimal": 58908
+    },
+    {
+      "icon_id": "41359566",
+      "name": "右",
+      "font_class": "you",
+      "unicode": "e61d",
+      "unicode_decimal": 58909
+    },
+    {
+      "icon_id": "41359572",
+      "name": "左",
+      "font_class": "zuo",
+      "unicode": "e61e",
+      "unicode_decimal": 58910
+    },
+    {
+      "icon_id": "41498678",
+      "name": "mti-导入",
+      "font_class": "mti-daoru",
+      "unicode": "e73c",
+      "unicode_decimal": 59196
+    },
+    {
+      "icon_id": "41498698",
+      "name": "mti-箭头左",
+      "font_class": "mti-jiantouzuo",
+      "unicode": "e73e",
+      "unicode_decimal": 59198
+    },
+    {
+      "icon_id": "41498710",
+      "name": "mti-确定",
+      "font_class": "mti-queding",
+      "unicode": "e73f",
+      "unicode_decimal": 59199
+    },
+    {
+      "icon_id": "41498712",
+      "name": "mti-取消-1",
+      "font_class": "mti-quxiao-1",
+      "unicode": "e740",
+      "unicode_decimal": 59200
+    },
+    {
+      "icon_id": "41498714",
+      "name": "mti-箭头右",
+      "font_class": "mti-jiantouyou",
+      "unicode": "e741",
+      "unicode_decimal": 59201
+    },
+    {
+      "icon_id": "41498734",
+      "name": "mti-退出",
+      "font_class": "mti-tuichu",
+      "unicode": "e742",
+      "unicode_decimal": 59202
+    },
+    {
+      "icon_id": "41500905",
+      "name": "mti-重启",
+      "font_class": "mti-zhongqi",
+      "unicode": "e74a",
+      "unicode_decimal": 59210
+    },
+    {
+      "icon_id": "41790464",
+      "name": "完成2",
+      "font_class": "wancheng2",
+      "unicode": "e608",
+      "unicode_decimal": 58888
+    }
+  ]
+}

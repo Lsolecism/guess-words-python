@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #c3ecb2, #c3e0ec);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#header {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#header h1 {
+    color: #5b4b8a;
+    font-size: 2.5em;
+    margin: 0;
+}
+
+#header p {
+    color: #5b4b8a;
+    font-size: 1.2em;
+    margin: 5px 0;
+}
+
+#container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 750px;
+}
+
+#left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 30px;
+}
+
+#useritem {
+    background-color: #ffffff;
+    padding: 1em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#useritem p {
+    color: #5b4b8a;
+    font-size: 1em;
+    margin: 0.5em 0;
+}
+
+#forms {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 1em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    width: 300px;
+}
+
+form label {
+    color: #5b4b8a;
+    font-size: 1em;
+    margin: 0.5em 0;
+    display: block;
+}
+
+button, input[type="text"], select {
+    margin: 0.5em 0;
+    padding: 0.5em;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+button {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #c2e9fb, #a1c4fd);
+}
+
+#rank {
+    background-color: #ffffff;
+    padding: 1em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+#rank ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#rank li {
+    padding: 0.5em 0;
+    color: #5b4b8a;
+    font-size: 1em;
+}

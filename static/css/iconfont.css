@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "iconfont"; /* Project id  */
+  src: url('iconfont.ttf?t=1727955727482') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont", serif !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-Key:before {
+  content: "\e699";
+}
+
+.icon-qingchu:before {
+  content: "\e617";
+}
+
+.icon-shouye:before {
+  content: "\e618";
+}
+
+.icon-shangchuan:before {
+  content: "\e619";
+}
+
+.icon-shezhi:before {
+  content: "\e61a";
+}
+
+.icon-queren:before {
+  content: "\e61b";
+}
+
+.icon-wode1:before {
+  content: "\e61c";
+}
+
+.icon-you:before {
+  content: "\e61d";
+}
+
+.icon-zuo:before {
+  content: "\e61e";
+}
+
+.icon-mti-daoru:before {
+  content: "\e73c";
+}
+
+.icon-mti-jiantouzuo:before {
+  content: "\e73e";
+}
+
+.icon-mti-queding:before {
+  content: "\e73f";
+}
+
+.icon-mti-quxiao-1:before {
+  content: "\e740";
+}
+
+.icon-mti-jiantouyou:before {
+  content: "\e741";
+}
+
+.icon-mti-tuichu:before {
+  content: "\e742";
+}
+
+.icon-mti-zhongqi:before {
+  content: "\e74a";
+}
+
+.icon-wancheng2:before {
+  content: "\e608";
+}
+

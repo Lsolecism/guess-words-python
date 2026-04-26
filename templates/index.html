@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/vue.js"></script>
+
+</head>
+<body>
+    <div id='app' class="container">
+        <div id = 'title_text'>
+            <h1 id ='title' >猜单词游戏</h1>
+        </div>
+        <img src="../static/images/bg.jpg" alt="sorry"/>
+        <div class="panel">
+            <div class="content login">
+                <div class="switch">
+                    <span :class='{"active": active === "login"}' @click='go("login")'>登陆</span>
+                    <span>/</span>
+                    <span :class='{"active": active === "register"}' @click='go("register")'>注册</span>
+                </div>
+                <div class='form' id="fromLogin">
+                    <template v-if='active === "register"'>
+                        <div class="input"><input :class='{ hasValue: registerForm.email }' v-model='registerForm.email' type="text" name="email" id='email' /><label for="email">邮箱</label></div>
+                        <div class="input"><input :class='{ hasValue: registerForm.Username }' v-model='registerForm.Username' type="text" name="Username" id="username1" /><label for="username1">用户名</label></div>
+                        <div class="input"><input :class='{ hasValue: registerForm.Password }' v-model='registerForm.Password' type="password" name="Password" id="Password1" /><label for="Password1">密码</label></div>
+                        <div class="input"><input :class='{ hasValue: registerForm.repeat }' v-model='registerForm.repeat' type="password" name="repeat" id="Passwordrepeat" /><label for="Passwordrepeat">重复密码</label></div>
+                        <button type="submit" @click='submit("register")'>注册</button>
+                    </template>
+
+                    <template v-if='active === "login"'>
+                        <div class="input"><input :class='{ hasValue: loginForm.Username }' v-model='loginForm.Username' type="text" name="Username" id="username" /><label for="username">用户名</label></div>
+                        <div class="input"><input :class='{ hasValue: loginForm.Password }' v-model='loginForm.Password' type="password" name="Password" id="Password" /><label for="Password">密码</label></div>
+                       <span>忘记?</span> <button type="submit" @click='submit("login")'>登陆</button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+let vue = new Vue({
+    el: '#app',
+    data: {
+        active: 'login',
+        registerForm: { email: '', Username: '', Password: '', repeat: '', },
+        loginForm: { Username: '', Password: '', },
+    },
+    methods: {
+        go (type) {
+            this.active = type
+        },
+        submit(type) {
+            if (type === 'login') {
+                console.log('svewfew', this.loginForm);
+
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('Password').value;
+                fetch('/index', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ action: 'login', username, password })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('验证成功！');
+                        document.cookie = "username=" + encodeURIComponent(data.username) + "; path=/menu";
+                        document.cookie = "score=" + encodeURIComponent(data.score) + "; path=/menu";
+                        let x = document.cookie
+                        console.log(x)
+                        window.open('/menu', '_self')
+                    } else {
+                        alert('验证失败，请检查用户名和密码！');
+                        document.getElementById('Password').value = ''
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('请求失败，请重试！');
+                });
+            }
+            if (type === 'register') {
+                console.log('daufnewi', this.registerForm);
+
+                const email = document.getElementById('email').value;
+                const username = document.getElementById('username1').value;
+                const password = document.getElementById('Password1').value;
+                const repeat = document.getElementById('Passwordrepeat').value;
+
+                if (password !== repeat)
+                {
+                    alert('密码不一致,请重新输入')
+                    document.getElementById('Passwordrepeat').value = ''
+                }
+                else
+                    fetch('/index', {
+                        method: 'POST',
+                        headers: { action: 'register',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({action: 'register', email, username, password })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('注册成功！');
+                            document.cookie = 'username=' + username
+                            window.open('/', '_self')
+                        } else {
+                            alert('注册失败，请检查用户名和密码！');
+                            document.getElementById('Password1').value = ''
+                            document.getElementById('Passwordrepeat').value = ''
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('请求失败，请重试！');
+                    });
+            }
+        }
+    },
+    beforeMount () {}
+})
+
+</script>
+
+</html>
+

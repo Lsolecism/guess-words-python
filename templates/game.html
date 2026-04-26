@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Countdown Animation</title>
+    <link rel="stylesheet" href="../static/css/game.css">
+    <script src="../static/js/cookie.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="user-info">
+            <ul>
+                <li>用户名: <span id="username"></span></li>
+                <li>分数: <span id="score"></span></li>
+                <li>数量：<span id="number"></span></li>
+                <audio id="correct" src="../static/music/bingo.mp3" hidden="hidden"></audio>
+                <audio id="wrong" src="../static/music/cuocuocuo.mp3" hidden="hidden"></audio>
+            </ul>
+        </div>
+        <div>
+            <div class="countdown" id="countdown">3</div>
+            <form id="answerForm">
+                <label for="answer">答案:</label>
+                <input type="text" id="answer">
+                <div class="button-container">
+                    <button type="submit">提交</button>
+                    <button id="next" type="button">跳过</button>
+                </div>
+                <div id="container">
+                    <blockquote>
+                        <label id="jumbled"></label>
+                    </blockquote>
+                    <blockquote>
+                        <label id="chinese"></label>
+                    </blockquote>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        var wrongcounts = 0;
+        document.getElementById('next').hidden = false;
+        var audio = document.getElementById("correct");
+        var audio2 = document.getElementById("wrong");
+        function countdown() {
+            const countdownElement = document.getElementById('countdown');
+            let count = 3;
+
+            countdownElement.textContent = count.toString();
+
+            const intervalId = setInterval(() => {
+                count--;
+                countdownElement.textContent = count;
+
+                if (count < 0) {
+                    clearInterval(intervalId);
+                    countdownElement.textContent = "开始";
+                    countdownElement.classList.remove('countdown');
+                    countdownElement.classList.add('start');
+                    setTimeout(() => {
+                        countdownElement.innerHTML = '';
+                        countdownElement.remove()
+
+                        document.getElementById('answerForm').style.display = 'block';
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        // 从 cookie 中读取用户数据
+        document.getElementById('username').textContent = getCookie('username');
+        document.getElementById('score').textContent = getCookie('scores');
+        document.getElementById('number').textContent = getCookie('number');
+
+        async function load_words() {
+            let word_list = JSON.parse(getCookie('words') || '[]'); // 确保解析为 JSON 对象
+            try {
+                const response = await fetch('/game', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ action: 'get_words', words: word_list })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    console.log('True');
+                    let jumbledwords = data.jumbled;
+                    setCookie('jumbledwords', JSON.stringify(jumbledwords));
+                    let currentIndex = parseInt('0');
+                    jumbledwords = JSON.parse(getCookie('jumbledwords') || '[]');
+                    console.log(jumbledwords);
+                    // 显示当前单词
+                    await displayCurrentWord( jumbledwords,currentIndex,word_list);
+                    // 设置 currentIndex
+                } else {
+                    alert('请求失败');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+            // 确保在异步操作完成后打印
+            console.log(jumbledwords);
+            console.log(getCookie('jumbledwords'));
+        }
+
+        async function displayCurrentWord(jumbledwords, currentIndex, word_list) {
+            console.log(jumbledwords);
+
+            function reload() {
+                let  score = JSON.parse(document.getElementById('score').textContent);
+                fetch('/game', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ action: 'score' , score: score, username: getCookie('username')})
+                })
+                    .then(response => response.json());
+            }
+
+            if (currentIndex < jumbledwords.length) {
+                const jumbledLabel = document.getElementById('jumbled');
+                const chineseLabel = document.getElementById('chinese');
+
+                if (jumbledLabel && chineseLabel) {
+                    jumbledLabel.textContent = jumbledwords[currentIndex].jumbled;
+                    chineseLabel.textContent = jumbledwords[currentIndex].words_CN; // 确保有 words_CN 属性
+                } else {
+                    console.error('DOM elements not found');
+                }
+            } else {
+                deleteCookie('words');
+                deleteCookie('currentIndex');
+                deleteCookie('jumbledwords');
+                deleteCookie('number');
+                document.cookie = 'score=' + encodeURIComponent(document.getElementById('score').textContent) + '; path=/menu';
+                reload();
+                alert('Game Over!');
+                window.open('/menu', '_self')
+            }
+        }
+
+        async function checkAnswer(event) {
+            event.preventDefault();
+            const word_list = JSON.parse(getCookie('words') || '[]');
+            const answer = document.getElementById('answer').value;
+            let currentIndex = parseInt(getCookie('currentIndex') || '0');
+            const jumbledwords = JSON.parse(getCookie('jumbledwords') || '[]')
+            const currentWord = word_list[currentIndex];
+
+            function addscore(DifficultyLevel) {
+                if (wrongcounts <= 2)
+                {
+                    audio.play();
+                    document.getElementById('score').textContent = parseInt(document.getElementById('score').textContent) + DifficultyLevel;
+                    document.cookie = 'score=' + encodeURIComponent(document.getElementById('score').textContent) + '; path=/game';
+                    console.log('分数更新啦');
+                    console.log(document.getElementById('score').textContent);
+                }
+                else if (wrongcounts > 2)
+                {
+                    alert('你答错了超两次，不能加分')
+                    wrongcounts = 0;
+                }
+
+
+            }
+
+            if (answer === currentWord.Word)
+                {
+                    const DifficultyLevel = currentWord.DifficultyLevel
+                    addscore(DifficultyLevel);
+                    console.log('分数加上啦');
+                    currentIndex++;
+                    setCookie('currentIndex', currentIndex);
+                    document.getElementById('answer').value = '';
+                    await displayCurrentWord(jumbledwords, currentIndex, word_list);
+                }
+            else
+            {
+                audio2.play();
+                alert('你答错了，请再试一次');
+                wrongcounts++;
+            }
+        }
+
+        async function nextWord() {
+            const word_list = JSON.parse(getCookie('words') || '[]');
+            let currentIndex = parseInt(getCookie('currentIndex') || '0');
+            const jumbledwords = JSON.parse(getCookie('jumbledwords') || '[]')
+            currentIndex++;
+            setCookie('currentIndex', currentIndex);
+            await displayCurrentWord(jumbledwords, currentIndex, word_list);
+        }
+
+        document.getElementById('answerForm').addEventListener('submit', checkAnswer);
+        document.getElementById('next').addEventListener('click', nextWord);
+
+        load_words();
+
+        window.onload = async function () {
+            countdown();
+        }
+
+    </script>
+</body>
+</html>

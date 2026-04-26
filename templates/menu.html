@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Words Menu</title>
+    <script src="../static/js/cookie.js"></script>
+    <link rel="stylesheet" href="../static/css/menu.css">
+    <link rel="stylesheet" href="../static/css/iconfont.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id = "header">
+        <h1>Words Menu</h1>
+        <p>欢迎来到单词闯关游戏！</p>
+    </div>
+    <div id = "container">
+        <div id="left-panel">
+            <div id="useritem">
+                <span class="iconfont icon-wode1" id = "wode1"></span>
+                <p>用户名: <span id="username">123</span></p>
+                <p>分数: <span id="score">53</span></p>
+            </div>
+            <script>
+                function exitPage() {
+                    deleteCookie('words')
+                    deleteCookie('scores')
+                    deleteCookie('currentIndex')
+                    deleteCookie('jumbledwords')
+                    deleteCookie('level')
+                    deleteCookie('username')
+                    deleteCookie('model')
+                    window.open('/', '_self');
+                }
+            </script>
+            <button onclick=exitPage()>退出</button>
+            <button onclick="start()">开始</button>
+        </div>
+    <script>
+        deleteCookie('words')
+        deleteCookie('currentIndex')
+        deleteCookie('jumbledwords')
+        const username = getCookie('username');
+        const score = getCookie('score');
+        document.getElementById('username').textContent = username;
+        document.getElementById('score').textContent = score;
+        document.cookie = 'scores=' + encodeURIComponent(score) + '; path=/game';
+        document.cookie = 'username=' + encodeURIComponent(username) + '; path=/game';
+    </script>
+    <div id="forms">
+    <form  id ='wordform' method="post" action="/menu">
+        <label for="number">输入你想闯关的单词数:</label>
+        <input type="text" id="number" name="number">
+        <label for="level"></label><select name="level" id="level">
+            <option value="Words1">四级</option>
+            <option value="Words2">六级</option>
+            <option value="Words3">考研</option>
+            <option id = "yours" >你的单词库</option>
+        </select>
+        <label for="model"></label><select name="model" id="model">
+            <option value="1">随机</option>
+            <option value="2">顺序</option>
+        </select>
+        <button type="submit" onclick="startGame()">Submit</button>
+        <script>
+            function startGame() {
+                const number = document.getElementById('number').value;
+                const level = document.getElementById('level').value;
+                const model = document.getElementById('model').value;
+                document.cookie = "number=" + encodeURIComponent(number) + "; path=/game";
+                document.cookie = "level=" + encodeURIComponent(level) + "; path=/game";
+                document.cookie = "model=" + encodeURIComponent(model) + "; path=/game";
+            }
+        </script>
+    </form>
+    <form id="uploadFileForm" action="/addwords" enctype="multipart/form-data">
+        <label for="file">选择文件:</label>
+        <input type="file" id="file" name="file" accept=".txt" required>
+        <button type="submit">上传文件</button>
+    </form>
+    </div>
+        <div id="rank">
+        <ul>
+            <li><span id="rank0">-----------排行榜----------</span></li>
+            <li><span id="rank1"></span></li>
+            <li><span id="rank2"></span></li>
+            <li><span id="rank3"></span></li>
+            <li><span id="rank4"></span></li>
+            <li><span>----------------------------</span></li>
+            <li><span id="myself"></span></li>
+
+        </ul>
+    </div>
+    <script>
+        let yours = document.getElementById('yours');
+        yours.hidden = true;
+        function chaxunbiao() {
+            fetch('/fetchword', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'  // 确保设置正确的 Content-Type
+                },
+                body: JSON.stringify({action: 'querry', username: username})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    yours.hidden = false;
+                    yours.value = 'word_for_'+username;
+                    return true;
+                } else {
+                    yours.hidden = true;
+                    return false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('请求失败，请重试！');
+            });
+        }
+
+        chaxunbiao();
+
+
+        $(document).ready(function() {
+            // 发起 AJAX 请求获取排行榜数据
+            function fetchRankData() {
+                $.ajax({
+                    url: '/get-rank-data',
+                    method: 'POST',
+                    data: { name: username },
+                    success: function(data) {
+                        console.log('rank data:', data);
+                        // 处理返回的数据
+                        data.top_ranks.forEach((item, index) => {
+                            const rankId = `#rank${index + 1}`;
+                            $(rankId).text(`NO.${index+1}  ${item.username}: ${item.score}`);
+                        });
+                        if (data.current_user) {
+                        $('#myself').text(`当前排名:NO.${data.current_user}`);
+                    }
+                },
+                    error: function(error) {
+                        console.error('Error fetching rank data:', error);
+                    }
+                });
+            }
+
+            // 初始加载数据
+            fetchRankData();
+
+            // 设置定时器每 50 秒更新一次数据
+            setInterval(fetchRankData, 50000);
+        });
+    </script>
+    <script>
+        document.getElementById('uploadFileForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表单默认提交行为
+
+            const formData = new FormData(event.target);
+            formData.append('username', username)
+            fetch('/addwords', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json' // 接受 JSON 格式的数据
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('上传成功！');
+                    var yours = document.getElementById('yours')
+                    yours.value = `word_for_${username}`
+                    yours.hidden = false
+                } else if (data.error) {
+                    alert('上传失败：' + data.error);
+                } else {
+                    alert('未知错误');
+                }
+            })
+            .catch(error => {
+                alert('上传失败：' + error);
+            });
+        });
+    </script>
+    {% if feedback %}
+    {% endif %}
+    <ul>
+        {% for aword in words %}
+        <script>
+        var words = {{ words|tojson }}
+
+        document.cookie = "words=" + encodeURIComponent(JSON.stringify(words)) + "; path=/game";
+        </script>
+        {% endfor %}
+    </ul>
+    </div>
+</body>
+</html>
+
+<script>
+    function start() {
+        console.log('start')
+        window.open('/game', 'new')
+    }
+
+</script>
