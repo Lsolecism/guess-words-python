@@ -88,3 +88,4 @@ guess-words/
 ├── words/              # 单词数据和导入脚本
 └── DB/                 # 数据库建表 SQL
 ```
+# guess-words-python
